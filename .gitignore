@@ -1,0 +1,5 @@
+node_modules/
+dist/
+src/book.json
+.env*
+

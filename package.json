@@ -1,0 +1,15 @@
+{
+  "name": "folio-aevum",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "dev": "npm run compile && vite",
+    "build": "npm run compile && vite build",
+    "test": "npm run compile && node --test test/settlement.test.mjs"
+  },
+  "dependencies": {"ethers": "6.15.0"},
+  "devDependencies": {"solc": "0.8.30", "vite": "7.3.1", "ganache": "7.9.2"}
+}
