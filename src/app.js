@@ -101,7 +101,7 @@ async function wallet() {
 }
 async function bookAt(address, provider) {
   const chain = provider.provider || provider;
-  if (await chain.getCode(address) !== artifact.runtime) throw Error('This address does not contain the expected Folio invoice contract.');
+  if (await chain.getCode(address) !== artifact.runtime) throw Error('This address does not contain the expected Feridas Pay invoice contract.');
   return new Contract(address, artifact.abi, provider);
 }
 function showTx(hash) {
@@ -113,7 +113,7 @@ function showTx(hash) {
 function shareOptions(url, ref, amount, paid = false) {
   const section = $('shareTemplate').content.firstElementChild.cloneNode(true);
   section.classList.toggle('touch-sharing', navigator.maxTouchPoints > 0);
-  const title = paid ? 'Folio receipt' : 'Folio invoice';
+  const title = paid ? 'Feridas Pay receipt' : 'Feridas Pay invoice';
   const text = title + ' · ' + ref.replace(/[\u0000-\u001f\u007f]+/g, ' ') + ' · ' + formatUnits(amount, 6) + ' tUSD8 (Aevum testnet)';
   const message = text + '\n' + url;
   section.querySelector('legend').textContent = paid ? 'Share receipt' : 'Share invoice';

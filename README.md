@@ -1,12 +1,12 @@
-# Folio
+# Feridas Pay
 
-Folio turns a stablecoin invoice into a shareable link on **QDay Aevum Testnet**. A merchant enters an amount, reference, and due date. The buyer opens the invoice, checks the receiving wallet, and pays in tUSD8. After settlement, the same link shows the receipt.
+Feridas Pay turns a stablecoin invoice into a shareable link on **QDay Aevum Testnet**. A merchant enters an amount, reference, and due date. The buyer opens the invoice, checks the receiving wallet, and pays in tUSD8. After settlement, the same link shows the receipt.
 
-The on-chain invoice keeps the amount, deadline, and receiving wallet together. The merchant and buyer can check the same record without exchanging screenshots of transactions. Folio was built for the invoice payments track of the [Aevum Builder Challenge](https://qday.io/builder-challenge).
+The on-chain invoice keeps the amount, deadline, and receiving wallet together. The merchant and buyer can check the same record without exchanging screenshots of transactions. Feridas Pay was built for the invoice payments track of the [Aevum Builder Challenge](https://qday.io/builder-challenge).
 
-[Create](#1-create-an-invoice) · [Preview](#2-preview-on-mobile) · [Issue](#3-issue-the-invoice) · [Share](#4-copy-or-share-the-link) · [Open](#5-open-the-letter) · [Pay](#6-connect-and-pay) · [Receipt](#7-view-the-receipt) · [History](#8-reopen-recent-invoices) · [Setup](#run-folio-locally) · [Architecture](#architecture)
+[Create](#1-create-an-invoice) · [Preview](#2-preview-on-mobile) · [Issue](#3-issue-the-invoice) · [Share](#4-copy-or-share-the-link) · [Open](#5-open-the-letter) · [Pay](#6-connect-and-pay) · [Receipt](#7-view-the-receipt) · [History](#8-reopen-recent-invoices) · [Setup](#run-feridas-pay-locally) · [Architecture](#architecture)
 
-The GIFs below show the actual Folio interface with disposable wallets and a local test chain. All captures use **UTC**. In the app, each browser displays deadlines in the viewer’s local time zone.
+The GIFs below show the actual Feridas Pay interface with disposable wallets and a local test chain. All captures use **UTC**. In the app, each browser displays deadlines in the viewer’s local time zone.
 
 ## 1. Create an invoice
 
@@ -34,9 +34,9 @@ Tap **Send invoice** and confirm issuance in your wallet. On first use, the wall
 
 ## 5. Open the letter
 
-When a recipient opens the link, Folio reads the invoice from Aevum. The seal lifts, the envelope opens, and the invoice glides into place. It plays once per invoice per tab. **Skip animation** and the browser’s reduced-motion preference let recipients go straight to the invoice.
+When a recipient opens the link, Feridas Pay reads the invoice from Aevum. The seal lifts, the envelope opens, and the invoice glides into place. It plays once per invoice per tab. **Skip animation** and the browser’s reduced-motion preference let recipients go straight to the invoice.
 
-![The recipient's sealed Folio letter unfolding into the invoice page](docs/demo/open.gif)
+![The recipient's sealed Feridas Pay letter unfolding into the invoice page](docs/demo/open.gif)
 
 ## 6. Connect and pay
 
@@ -58,9 +58,9 @@ After settlement, the same URL displays **Payment confirmed**, the amount, the p
 
 ![The recent-invoices menu showing the saved invoice, due date, and amount](docs/demo/history.gif)
 
-## Run Folio locally
+## Run Feridas Pay locally
 
-Install Node.js 22.12 or newer and use an injected EVM wallet. Start Folio from the repository root.
+Install Node.js 22.12 or newer and use an injected EVM wallet. Start Feridas Pay from the repository root.
 
 ~~~sh
 npm ci
@@ -101,7 +101,7 @@ flowchart LR
 | [Contract compiler](scripts/compile.mjs) | Compiles Solidity and provides the ABI, deployment bytecode, and runtime bytecode used by the browser. |
 | [Settlement test](test/settlement.test.mjs) | Tests the production invoice contract with a local ERC-20 fixture and disposable accounts. |
 
-The hash route carries the contract address and invoice ID. Folio checks the deployed runtime bytecode before it reads or requests an approval for that book. The ID derives from the issuer and a random salt. The contract uses the issuer’s address as the payee and stores amounts in the tUSD8 token’s smallest unit.
+The hash route carries the contract address and invoice ID. Feridas Pay checks the deployed runtime bytecode before it reads or requests an approval for that book. The ID derives from the issuer and a random salt. The contract uses the issuer’s address as the payee and stores amounts in the tUSD8 token’s smallest unit.
 
 The contract rejects unknown, expired, and already-paid invoices. It also rejects payments from the issuing wallet. If the tUSD8 transfer fails, transaction rollback removes the receipt. The contract uses block time to enforce the deadline. The browser uses its local clock for the initial expiry display.
 
@@ -120,6 +120,6 @@ Serve the contents of `dist/` at the root of a shared HTTPS origin. Recipients n
 
 ## License
 
-Folio uses the [MIT License](LICENSE). The direct dependencies are ethers, Vite, solc-js, and Ganache. The Solidity compiler bundled with solc-js is GPL-3.0. No third-party Solidity library is linked into InvoiceBook.
+Feridas Pay uses the [MIT License](LICENSE). The direct dependencies are ethers, Vite, solc-js, and Ganache. The Solidity compiler bundled with solc-js is GPL-3.0. No third-party Solidity library is linked into InvoiceBook.
 
-The WhatsApp and Telegram glyphs come from [Font Awesome Free 6.7.2](https://fontawesome.com/) by Fonticons, Inc., under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Folio adapts the colors. The brand marks belong to their respective owners.
+The WhatsApp and Telegram glyphs come from [Font Awesome Free 6.7.2](https://fontawesome.com/) by Fonticons, Inc., under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Feridas Pay adapts the colors. The brand marks belong to their respective owners.
